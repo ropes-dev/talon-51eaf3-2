@@ -1,0 +1,13 @@
+{
+  "editor.fontSize": 12,
+  "editor.tabSize": 4,
+  "git.autofetch": true,
+  "security.workspace.trust.startupPrompt": "never",
+  "files.autoSaveDelay": 1,
+  "files.autoSave": "afterDelay",
+  "workbench.editorAssociations": {
+    "*.md": "default"
+  },
+  "python.defaultInterpreterPath": "/usr/bin/python3",
+  "workbench.editor.enablePreview": false
+}
