@@ -1,0 +1,15 @@
+# Maven build artifacts
+target/
+
+# IDE and editor settings
+.idea/
+*.iml
+.vscode/
+*.class
+
+# OS metadata
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
