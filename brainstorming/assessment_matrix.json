@@ -1,0 +1,19 @@
+{
+  "ASSESSMENT_TYPE": "PRIMARILY_CODING",
+  "SKILLS": ["Java", "SDET", "Automation"],
+  "SUPPORTED_IN_MEGASTACK": {
+    "Java": "SUPPORTED",
+    "SDET": "SUPPORTED",
+    "Automation": "SUPPORTED"
+  },
+  "TASK_TYPE": {
+    "Java": "CODING",
+    "SDET": "CODING",
+    "Automation": "CODING"
+  },
+  "RELEVANCE_SCORES": {
+    "Java": 9,
+    "SDET": 10,
+    "Automation": 8
+  }
+}
