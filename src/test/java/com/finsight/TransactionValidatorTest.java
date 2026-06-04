@@ -26,7 +26,9 @@ class TransactionValidatorTest {
     // APPROVED cases (provided as example)
     // -----------------------------------------------------------------------
 
-    static Stream<Arguments> provideApprovedCases() {
+
+        
+        static Stream<Arguments> provideApprovedCases() {
         return Stream.of(
             Arguments.of(new BigDecimal("0.01"),     "ACC-001"),
             Arguments.of(new BigDecimal("250.00"),   "ACC-007"),
@@ -47,13 +49,20 @@ class TransactionValidatorTest {
 
     static Stream<Arguments> provideDeclinedCases() {
         // TODO: Return a Stream of Arguments covering DECLINED scenarios (zero/negative amounts, amounts above the flag threshold, blank account IDs)
-        return Stream.empty();
+
+        return Stream.of(
+        Arguments.of(new BigDecimal("0"),"ACC-007",ValidationResult.DECLINED),
+         Arguments.of(new BigDecimal("-1.00"),"ACC-007",ValidationResult.DECLINED),
+         Arguments.of(new BigDecimal("500"),"ACC-007",ValidationResult.DECLINED)
+        );
     }
 
     @ParameterizedTest(name = "amount={0}, account=''{1}'' → DECLINED")
     @MethodSource("provideDeclinedCases")
-    void testDeclinedTransactions(BigDecimal amount, String accountId) {
-        // TODO: Assert that validate() returns DECLINED for each argument set
+    void testDeclinedTransactions(BigDecimal amount, String accountId,ValidationResult expected) {
+    assertEquals(expected, validator.validate(amount, accountId));
+
+
     }
 
     // -----------------------------------------------------------------------
@@ -62,13 +71,19 @@ class TransactionValidatorTest {
 
     static Stream<Arguments> provideFlaggedCases() {
         // TODO: Return a Stream of Arguments covering FLAGGED scenarios (amounts above the approve threshold up to and including the flag threshold)
-        return Stream.empty();
+        
+          return Stream.of(
+        Arguments.of(new BigDecimal("1000.01"),"ACC-007",ValidationResult.FLAGGED),
+         Arguments.of(new BigDecimal("5000.00"),"ACC-007",ValidationResult.FLAGGED)
+        );
     }
 
     @ParameterizedTest(name = "amount={0}, account={1} → FLAGGED")
     @MethodSource("provideFlaggedCases")
-    void testFlaggedTransactions(BigDecimal amount, String accountId) {
+    void testFlaggedTransactions(BigDecimal amount, String accountId, ValidationResult expected) {
         // TODO: Assert that validate() returns FLAGGED for each argument set
+         assertEquals(expected, validator.validate(amount, accountId));
+
     }
 
     // -----------------------------------------------------------------------
@@ -78,6 +93,7 @@ class TransactionValidatorTest {
     @Test
     void testNullAccountId() {
         // TODO: Assert that a valid amount with a null account ID returns DECLINED
-        fail("Not yet implemented");
+
+        assertEquals(ValidationResult.DECLINED, validator.validate(new BigDecimal("200.00"), null));
     }
 }
