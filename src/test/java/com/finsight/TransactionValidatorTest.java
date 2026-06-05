@@ -55,7 +55,8 @@ class TransactionValidatorTest {
     void testDeclinedTransactions(BigDecimal amount, String accountId) {
         // TODO: Assert that validate() returns DECLINED for each argument set
     }
-
+     @Test
+     
     // -----------------------------------------------------------------------
     // FLAGGED cases
     // -----------------------------------------------------------------------
