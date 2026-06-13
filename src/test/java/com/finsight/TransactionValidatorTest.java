@@ -41,19 +41,18 @@ class TransactionValidatorTest {
         assertEquals(ValidationResult.APPROVED, validator.validate(amount, accountId));
     }
 
-    // -----------------------------------------------------------------------
-    // DECLINED cases
-    // -----------------------------------------------------------------------
 
+    @MethodSource("providedApprovedCases")
     static Stream<Arguments> provideDeclinedCases() {
-        // TODO: Return a Stream of Arguments covering DECLINED scenarios (zero/negative amounts, amounts above the flag threshold, blank account IDs)
+       assertEquals(ValidationResult.DECLINED);
         return Stream.empty();
     }
 
     @ParameterizedTest(name = "amount={0}, account=''{1}'' → DECLINED")
     @MethodSource("provideDeclinedCases")
     void testDeclinedTransactions(BigDecimal amount, String accountId) {
-        // TODO: Assert that validate() returns DECLINED for each argument set
+               assertEquals(ValidationResult.DECLINED,validator.validate(amount, accountId));
+
     }
 
     // -----------------------------------------------------------------------
@@ -68,7 +67,8 @@ class TransactionValidatorTest {
     @ParameterizedTest(name = "amount={0}, account={1} → FLAGGED")
     @MethodSource("provideFlaggedCases")
     void testFlaggedTransactions(BigDecimal amount, String accountId) {
-        // TODO: Assert that validate() returns FLAGGED for each argument set
+        // TODO: Assert that validate() returns FLAGGED for each argument 
+        assertEquals(ValidationResult.FLAGGED, validator.validate(amount, accountId));
     }
 
     // -----------------------------------------------------------------------
@@ -78,6 +78,6 @@ class TransactionValidatorTest {
     @Test
     void testNullAccountId() {
         // TODO: Assert that a valid amount with a null account ID returns DECLINED
-        fail("Not yet implemented");
+       assertEquals(ValidationResult.DECLINED, validator.validate(new BigDecimal("500.00"), null));
     }
 }
