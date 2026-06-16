@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>FinSight Transaction Classifier</title>
+  <style>
+    body { font-family: sans-serif; max-width: 480px; margin: 40px auto; }
+    label { display: block; margin-bottom: 12px; }
+    input { margin-left: 8px; padding: 4px 8px; width: 200px; }
+    button { margin-top: 8px; padding: 6px 20px; cursor: pointer; }
+    #result { margin-top: 20px; font-size: 1.4rem; font-weight: bold; min-height: 1.6em; }
+  </style>
+</head>
+<body>
+  <h1>Transaction Classifier</h1>
+  <form id="txForm" onsubmit="return false;">
+    <label>Amount: <input type="text" id="amount" /></label>
+    <label>Account ID: <input type="text" id="accountId" /></label>
+    <button type="button" id="submitBtn">Classify</button>
+  </form>
+  <div id="result"></div>
+
+  <script>
+    document.getElementById('submitBtn').addEventListener('click', function () {
+      var rawAmount  = document.getElementById('amount').value;
+      var accountId  = document.getElementById('accountId').value.trim();
+      var amount     = parseFloat(rawAmount);
+
+      // Clear previous result while processing
+      document.getElementById('result').textContent = '';
+
+      // Simulate async response (e.g. API call) with a short delay
+      setTimeout(function () {
+        var result;
+
+        if (!accountId || isNaN(amount) || amount <= 0 || amount > 50000) {
+          result = 'DECLINED';
+        } else if (amount > 10000) {
+          result = 'FLAGGED';
+        } else {
+          result = 'APPROVED';
+        }
+
+        document.getElementById('result').textContent = result;
+      }, 500);
+    });
+  </script>
+</body>
+</html>

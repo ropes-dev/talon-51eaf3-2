@@ -16,9 +16,12 @@ FinSight Systems' payment processing pipeline depends on a `TransactionValidator
 │               └── TransactionValidator.java      (PROVIDED – do not modify)
 │               └── ValidationResult.java          (PROVIDED – enum)
 │   └── test/
-│       └── java/
-│           └── com/finsight/
-│               └── TransactionValidatorTest.java  (EDIT THIS)
+│       ├── java/
+│       │   └── com/finsight/
+│       │       ├── TransactionValidatorTest.java  (EDIT THIS)
+│       │       └── TransactionFormTest.java       (EDIT THIS)
+│       └── resources/
+│           └── transaction-form.html              (PROVIDED)
 └── README.md
 ```
 
@@ -41,10 +44,16 @@ Compile and run all tests:
 mvn test
 ```
 
-Run only your test class:
+Run only the parameterized unit tests:
 
 ```bash
 mvn test -Dtest=TransactionValidatorTest
+```
+
+Run only the Selenium UI tests:
+
+```bash
+mvn test -Dtest=TransactionFormTest
 ```
 
 > Ropes does not score based on test cases passed — we just provide them to help you validate incremental progress.
@@ -79,3 +88,22 @@ These examples demonstrate the behavior of `validator.validate(amount, accountId
 | `0.00`      | `"ACC-007"`  | `DECLINED`      |
 | `-1.00`     | `"ACC-007"`  | `DECLINED`      |
 | `500.00`    | `null`       | `DECLINED`      |
+
+### Task 2 — Implement Selenium WebDriver Tests for the Transaction Form
+
+A static HTML form (`transaction-form.html`) is provided that mirrors the `TransactionValidator` logic in the browser. The form accepts an amount and account ID, and — after a short delay — displays the classification result (`APPROVED`, `FLAGGED`, or `DECLINED`) in a result element.
+
+**What is provided:**
+- `transaction-form.html` — a self-contained form with the following elements:
+  - Amount input: `id="amount"`
+  - Account ID input: `id="accountId"`
+  - Submit button: `id="submitBtn"`
+  - Result display: `id="result"` (text content is set asynchronously after a short delay)
+- `TransactionFormTest.java` — ChromeDriver setup/teardown, a helper to load the form URL, and one fully implemented example test (`testApprovedTransaction`) showing the complete pattern.
+
+**Your task:**
+- Implement `testDeclinedTransaction()` — navigate to the form, enter an amount of `0.00` with account `ACC-007`, click submit, wait for the result, and assert it equals `DECLINED`.
+- Implement `testFlaggedTransaction()` — navigate to the form, enter an amount of `25000.00` with account `ACC-007`, click submit, wait for the result, and assert it equals `FLAGGED`.
+- Implement `testBlankAccountId()` — navigate to the form, enter an amount of `500.00` with a blank account ID, click submit, wait for the result, and assert it equals `DECLINED`.
+
+Use the provided `testApprovedTransaction()` as your guide — it demonstrates how to locate elements, interact with the form, apply an explicit wait, and assert the result.
