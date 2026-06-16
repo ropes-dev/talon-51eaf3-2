@@ -47,13 +47,18 @@ class TransactionValidatorTest {
 
     static Stream<Arguments> provideDeclinedCases() {
         // TODO: Return a Stream of Arguments covering DECLINED scenarios (zero/negative amounts, amounts above the flag threshold, blank account IDs)
-        return Stream.empty();
+        return Stream.of(
+            Arguments.of(new BigDecimal("50000.01"), "ACC-007"),
+            Arguments.of(new BigDecimal("0.00"),   "ACC-007"),
+            Arguments.of(new BigDecimal("-1.00"),  "ACC-100")
+        );
     }
 
     @ParameterizedTest(name = "amount={0}, account=''{1}'' → DECLINED")
     @MethodSource("provideDeclinedCases")
     void testDeclinedTransactions(BigDecimal amount, String accountId) {
         // TODO: Assert that validate() returns DECLINED for each argument set
+        assertEquals(ValidationResult.DECLINED, validator.validate(amount, accountId));
     }
 
     // -----------------------------------------------------------------------
@@ -62,13 +67,17 @@ class TransactionValidatorTest {
 
     static Stream<Arguments> provideFlaggedCases() {
         // TODO: Return a Stream of Arguments covering FLAGGED scenarios (amounts above the approve threshold up to and including the flag threshold)
-        return Stream.empty();
+        return Stream.of(
+            Arguments.of(new BigDecimal("10000.01"), "ACC-007"),
+            Arguments.of(new BigDecimal("50000.00"),   "ACC-010")
+        );
     }
 
     @ParameterizedTest(name = "amount={0}, account={1} → FLAGGED")
     @MethodSource("provideFlaggedCases")
     void testFlaggedTransactions(BigDecimal amount, String accountId) {
         // TODO: Assert that validate() returns FLAGGED for each argument set
+        assertEquals(ValidationResult.FLAGGED, validator.validate(amount, accountId));
     }
 
     // -----------------------------------------------------------------------
@@ -78,6 +87,6 @@ class TransactionValidatorTest {
     @Test
     void testNullAccountId() {
         // TODO: Assert that a valid amount with a null account ID returns DECLINED
-        fail("Not yet implemented");
+        assertEquals(ValidationResult.DECLINED, validator.validate(new BigDecimal("500.00"), null));
     }
 }
